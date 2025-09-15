@@ -52,15 +52,14 @@ export default function ChatBot() {
     try {
       const response = await window.puter.ai.chat(newMessages, {
         model: "gpt-4.1-mini",
-        stream: true,
+        stream: true, // ✅ streaming enabled
       });
 
       let reply = "";
-
-      // Start assistant message placeholder
       setMessages([...newMessages, { role: "assistant", content: "" }]);
 
       for await (const part of response) {
+        if (!part) continue;
         reply += part?.text || "";
         setMessages((prev) => {
           const updated = [...prev];
@@ -73,9 +72,9 @@ export default function ChatBot() {
         ...newMessages,
         { role: "assistant", content: "⚠️ Error: " + err.message },
       ]);
+    } finally {
+      setLoading(false); // ✅ always stop loading
     }
-
-    setLoading(false);
   };
 
   // ✅ Start a new chat & save old one
