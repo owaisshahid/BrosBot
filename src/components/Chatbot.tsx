@@ -127,7 +127,7 @@ export default function ChatBot() {
     <>
       <style>{animations}</style>
 
-      <div className="flex h-screen w-full flex-col md:flex-row bg-gradient-to-br from-blue-950 via-purple-900 to-black overflow-hidden relative text-white font-inter">
+      <div className="flex h-full w-full flex-col md:flex-row overflow-hidden relative text-white font-inter">
         {/* Sidebar */}
         <div
           className="w-full md:w-64 lg:w-72 xl:w-80 
